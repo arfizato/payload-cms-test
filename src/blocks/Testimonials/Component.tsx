@@ -18,7 +18,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ badge, titleLines, l
   return (
     <section
       id="temoignages"
-      className="bg-cream px-gutter py-[clamp(56px,8vw,117px)] text-ink"
+      className="hidden bg-cream px-gutter py-[clamp(56px,8vw,117px)] text-ink nav:block"
     >
       <div className="mx-auto max-w-[1358px]">
         {badge && (
@@ -37,9 +37,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ badge, titleLines, l
           </h2>
         )}
 
-        {lede && (
-          <p className="mt-2 max-w-[602px] text-[16px] leading-[1.2] font-medium">{lede}</p>
-        )}
+        {lede && <p className="mt-2 max-w-[602px] text-[16px] leading-[1.2] font-medium">{lede}</p>}
 
         <div className="mt-8">
           <Carousel items={items} />

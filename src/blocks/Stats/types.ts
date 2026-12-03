@@ -11,4 +11,6 @@ export type Stat = {
 
 export type StatsProps = {
   items: Stat[]
+  /** Use the tall, single-column band on the mobile homepage. */
+  stackOnMobile?: boolean
 }

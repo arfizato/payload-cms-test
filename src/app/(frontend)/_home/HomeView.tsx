@@ -46,7 +46,7 @@ export const HomeView: React.FC<HomeData> = ({
     <Navbar {...navbarPlaceholder} />
     <Hero {...heroPlaceholder} />
     <ClientLogos {...clientLogos} />
-    <Stats {...stats} />
+    <Stats {...stats} stackOnMobile />
     <Expertises {...expertises} />
     <Projects {...projects} />
     <Testimonials {...testimonials} />
