@@ -13,6 +13,7 @@ export const heroPlaceholder: HeroProps = {
   cta: { label: 'Découvrir nos réalisations', href: '#projets' },
   image: {
     src: asset('/hero-bg-2560.webp'),
+    mobileZoom: 1.16,
     alt: 'Salon professionnel aménagé avec un canapé en cuir orange devant un mur sombre à lattes verticales',
   },
 }

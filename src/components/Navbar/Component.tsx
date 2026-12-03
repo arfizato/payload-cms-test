@@ -1,14 +1,15 @@
 import Image from 'next/image'
 import React from 'react'
 
+import { MobileMenu } from './MobileMenu'
 import type { NavbarProps } from './types'
 
 export const Navbar: React.FC<NavbarProps> = ({ brand, links, cta, activeHref }) => {
   return (
-    <header className="absolute inset-x-0 top-0 z-10 flex h-[86px] items-center gap-8 px-gutter text-white max-nav:justify-between">
+    <header className="absolute inset-x-0 top-0 z-10 flex h-[86px] items-center gap-8 px-gutter text-white max-nav:h-[82px] max-nav:justify-between max-nav:px-[15px]">
       <a className="flex flex-none items-center" href={brand.href}>
         <Image
-          className="h-auto w-[clamp(76px,7vw,96px)]"
+          className="h-auto w-[clamp(76px,7vw,96px)] max-nav:w-[122px]"
           src={brand.src}
           alt={brand.alt}
           width={brand.width}
@@ -33,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, links, cta, activeHref })
       </nav>
 
       <a
-        className="inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-70"
+        className="inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap transition-opacity hover:opacity-70 max-nav:hidden"
         href={cta.href}
       >
         {cta.label}
@@ -48,6 +49,8 @@ export const Navbar: React.FC<NavbarProps> = ({ brand, links, cta, activeHref })
           />
         </svg>
       </a>
+
+      <MobileMenu links={links} cta={cta} activeHref={activeHref} />
     </header>
   )
 }

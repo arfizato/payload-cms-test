@@ -19,5 +19,9 @@ export type HeroProps = {
      * picks which fifth goes. Defaults to `center 62%`.
      */
     focalPoint?: string
+    /** Optional CSS object-position for the mobile crop. */
+    mobileFocalPoint?: string
+    /** Zoom relative to the mobile cover crop, anchored at the top. */
+    mobileZoom?: number
   }
 }

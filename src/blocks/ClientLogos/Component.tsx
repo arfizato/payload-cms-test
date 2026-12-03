@@ -11,13 +11,13 @@ import type { ClientLogosProps } from './types'
 const REPEAT = 3
 
 /**
- * Logos are uploaded in their brand colours. On the dark band `brightness-0`
+ * Logos are uploaded in their brand colours. On the desktop dark band `brightness-0`
  * flattens each one to black and `invert` turns that to white, so every brand
  * reads as one knocked-out set without anyone preparing white versions.
  */
 const TONES = {
-  light: { band: 'bg-cream', logo: 'opacity-70 grayscale' },
-  dark: { band: 'bg-ink', logo: 'opacity-80 brightness-0 invert' },
+  light: { band: 'bg-cream', logo: 'opacity-80 grayscale nav:opacity-70' },
+  dark: { band: 'bg-cream nav:bg-ink', logo: 'opacity-80 grayscale nav:brightness-0 nav:invert' },
 } as const
 
 export const ClientLogos: React.FC<ClientLogosProps> = ({
@@ -34,7 +34,7 @@ export const ClientLogos: React.FC<ClientLogosProps> = ({
 
   return (
     <section
-      className={`marquee-mask overflow-hidden py-[46px] ${TONES[tone].band}`}
+      className={`marquee-mask overflow-hidden py-4 nav:py-[46px] ${TONES[tone].band}`}
       aria-label="Ils nous font confiance"
     >
       <div
@@ -47,9 +47,7 @@ export const ClientLogos: React.FC<ClientLogosProps> = ({
 
           const image = (
             <Image
-              // 48px, the design's logo row height. Feedback asked for bigger
-              // logos on every page; this was 44.
-              className={`marquee-item h-12 w-auto ${TONES[tone].logo}`}
+              className={`marquee-item h-8 w-auto nav:h-12 ${TONES[tone].logo}`}
               src={logo.src}
               alt={logo.alt}
               width={logo.width}
