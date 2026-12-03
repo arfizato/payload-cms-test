@@ -1,5 +1,7 @@
+import Image from 'next/image'
 import React from 'react'
 
+import mapArtwork from './contact-map.webp'
 import { Form } from './Form'
 import type { ContactDetail, ContactProps } from './types'
 
@@ -47,38 +49,26 @@ const Icon: React.FC<{ name: ContactDetail['icon'] }> = ({ name }) => (
   </svg>
 )
 
-/**
- * Real map of the office.
- *
- * The address string is passed as the query and geocoded by the provider, so no
- * coordinates are hard-coded — change the address in the placeholder (or later,
- * the CMS) and the pin follows. OpenStreetMap's embed was the first choice since
- * it needs no key and sets no cookies, but it takes a bounding box rather than a
- * query, which would have meant typing in coordinates by hand.
- *
- * Shown in the provider's own light tiles, which match the cream section.
- *
- * Note: this embed sets third-party cookies. If that matters for the contact
- * page, swap it for a static map image or a click-to-load placeholder.
- */
 const MapPanel: React.FC<{ query: string; label: string }> = ({ query, label }) => {
   const search = encodeURIComponent(query)
 
   return (
     <a
-      className="group relative block aspect-[364/200] w-full overflow-hidden rounded"
+      aria-label={`Ouvrir dans Google Maps — ${label}`}
+      className="relative isolate flex h-[200px] w-full items-end justify-end overflow-hidden rounded-sm bg-[#e8e8e8] p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       href={`https://www.google.com/maps/search/?api=1&query=${search}`}
       target="_blank"
       rel="noreferrer noopener"
     >
-      <iframe
-        className="pointer-events-none size-full border-0"
-        src={`https://www.google.com/maps?q=${search}&z=14&output=embed`}
-        title={label}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
+      <Image
+        src={mapArtwork}
+        alt=""
+        unoptimized
+        className="pointer-events-none absolute top-[calc(50%+23.5px)] left-1/2 -z-10 h-auto w-[max(100%,573px)] max-w-none -translate-x-1/2 -translate-y-1/2"
       />
-      <span className="absolute inset-0 ring-1 ring-ink/10 transition-colors group-hover:ring-ink/25" />
+      <span className="rounded-sm bg-paper px-3 py-2 text-xs font-semibold text-navy shadow-sm">
+        Ouvrir dans Google Maps
+      </span>
     </a>
   )
 }
@@ -99,11 +89,11 @@ export const Contact: React.FC<ContactProps> = ({
 }) => (
   <section
     id="contact"
-    className="lattice lattice--contact relative overflow-hidden bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink"
+    className="lattice lattice--contact relative overflow-hidden bg-cream px-[15px] pt-[50px] pb-[60px] text-ink lg:px-gutter lg:pt-[clamp(64px,7.08vw,102px)] lg:pb-[clamp(64px,8.2vw,118px)]"
   >
-    <div className="relative grid gap-[clamp(40px,5vw,72px)] lg:grid-cols-[minmax(0,826fr)_minmax(0,364fr)]">
-      <div>
-        <h2 className="mb-[clamp(32px,4vw,56px)] text-[clamp(2.25rem,4.4vw,4rem)] leading-[0.95] font-bold tracking-[-0.015em]">
+    <div className="relative grid gap-8 lg:min-h-[clamp(780px,59.3vw,854px)] lg:grid-cols-[minmax(0,826px)_minmax(0,364px)] lg:grid-rows-[1fr_auto] lg:justify-between lg:gap-x-[clamp(40px,6vw,96px)]">
+      <div className="min-w-0">
+        <h2 className="mb-4 flex min-h-[76px] flex-col justify-center text-[32px] leading-tight font-bold tracking-[-0.045em] lg:mb-16 lg:text-[clamp(2.5rem,4.45vw,4rem)] lg:tracking-[-0.023em]">
           {headingLines.map((line) => (
             <span className="block" key={line}>
               {line}
@@ -111,15 +101,18 @@ export const Contact: React.FC<ContactProps> = ({
           ))}
         </h2>
 
-        <Form
-          formId={FORM_ID}
-          fields={fields}
-          servicesLabel={servicesLabel}
-          services={services}
-        />
+        <Form formId={FORM_ID} fields={fields} servicesLabel={servicesLabel} services={services} />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <button
+        type="submit"
+        form={FORM_ID}
+        className="h-11 w-full rounded-md bg-accent px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 lg:col-start-2 lg:row-start-2 lg:w-[240px] lg:justify-self-end"
+      >
+        {submitLabel}
+      </button>
+
+      <div className="flex min-w-0 flex-col gap-6 lg:col-start-2 lg:row-start-1">
         <MapPanel query={map.query} label={map.label} />
 
         {details.map((detail) => (
@@ -127,26 +120,13 @@ export const Contact: React.FC<ContactProps> = ({
             <h3 className="mb-2 font-serif text-[24px] leading-[1.1] font-semibold">
               {detail.label}
             </h3>
-            <p className="flex items-start gap-2 text-[16px] leading-[1.1] font-medium">
+            <p className="flex items-start gap-2 text-base leading-[1.1] font-medium break-words">
               <Icon name={detail.icon} />
-              {detail.value}
+              <span className="min-w-0">{detail.value}</span>
             </p>
           </div>
         ))}
       </div>
-    </div>
-
-    {/* Aligned to the section, not the form. In the design it sits at left:1146
-        of a 1440 frame — beneath the details column rather than at the right
-        edge of the form block. Reaches the form by id. */}
-    <div className="relative mt-[clamp(28px,4vw,56px)] flex md:justify-end">
-      <button
-        type="submit"
-        form={FORM_ID}
-        className="h-11 w-full rounded-md bg-accent px-6 text-[14px] font-semibold text-white transition hover:-translate-y-0.5 md:w-[240px]"
-      >
-        {submitLabel}
-      </button>
     </div>
   </section>
 )

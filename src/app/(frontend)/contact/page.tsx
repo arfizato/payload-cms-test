@@ -30,6 +30,7 @@ const hero = {
   image: {
     src: asset('/contact-hero.webp'),
     alt: 'Bureaux cloisonnés de verre le long d’un couloir',
+    mobileFocalPoint: '36.7% center',
   },
 }
 
