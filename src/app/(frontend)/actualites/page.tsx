@@ -4,7 +4,7 @@ import { ArticleListing } from '@/blocks/Articles/Listing'
 import { ClientLogos, adaptClientLogos } from '@/blocks/ClientLogos'
 import { Contact, adaptContact } from '@/blocks/Contact'
 import { Footer, adaptFooter } from '@/blocks/Footer'
-import { Hero } from '@/blocks/Hero'
+import { Hero, type HeroProps } from '@/blocks/Hero'
 import { Navbar, navbarPlaceholder } from '@/components/Navbar'
 import config from '@/payload.config'
 import { asset } from '@/utilities/asset'
@@ -12,10 +12,11 @@ import '../styles.css'
 
 export const dynamic = 'force-dynamic'
 
-const hero = {
+const hero: HeroProps = {
+  layout: 'actualites',
   badge: 'Actualités',
   title: 'Ce que nous observons, testons et recommandons.',
-  lede: 'L’espace professionnel évolue. Tendances workspace, expertises techniques, nouveaux matériaux et retours d’expérience terrain, notre équipe partage ce qu’elle sait.',
+  lede: "L'espace professionnel évolue. Tendances workspace, expertises techniques, nouveaux matériaux et retours d'expérience terrain, notre équipe partage ce qu'elle sait.",
   cta: { label: 'Voir toutes les actualités', href: '#articles' },
   image: {
     src: asset('/actuality-hero.webp'),
