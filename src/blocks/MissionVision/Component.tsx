@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { SectionSquares } from '@/components/SectionSquares'
 import { SectionTag } from '@/components/SectionTag'
 
 import type { MissionVisionProps } from './types'
@@ -18,7 +19,9 @@ export const MissionVision: React.FC<MissionVisionProps> = ({ badge, titleLines,
   if (cards.length === 0) return null
 
   return (
-    <section className="bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-navy">
+    <section className="relative isolate bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-navy">
+      <SectionSquares section="missionVision" />
+
       <div className="mx-auto max-w-[1353px]">
         {badge && (
           <p className="mb-7">
@@ -39,9 +42,6 @@ export const MissionVision: React.FC<MissionVisionProps> = ({ badge, titleLines,
         <div className="grid grid-cols-2 gap-4 max-nav:grid-cols-1">
           {cards.map((card) => (
             <article
-              // The bottom padding reserves the corner square's band (58px plus
-              // its 17px inset), so the copy can never collide with it however
-              // it reflows. The square is dropped before that matters on mobile.
               className={`relative overflow-hidden border px-6 pt-9 pb-[92px] max-nav:pb-9 ${
                 card.variant === 'primary'
                   ? 'border-accent bg-accent/5'
@@ -49,21 +49,19 @@ export const MissionVision: React.FC<MissionVisionProps> = ({ badge, titleLines,
               }`}
               key={card.heading}
             >
-              <h3 className="font-serif text-[clamp(1.75rem,3.1vw,2.8rem)] leading-[1.1] font-bold text-accent">
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute right-2.5 bottom-1 h-[51px] w-[52px] nav:right-[18px] nav:bottom-[17px] nav:size-[58px] ${
+                  card.variant === 'primary' ? 'bg-accent/10 nav:bg-cream' : 'bg-accent/20'
+                }`}
+              />
+              <h3 className="relative font-serif text-[clamp(1.75rem,3.1vw,2.8rem)] leading-[1.1] font-bold text-accent">
                 {card.heading}
               </h3>
 
-              <p className="mt-7 max-w-[54ch] text-[clamp(1rem,1.7vw,1.5rem)] leading-[1.21] font-medium">
+              <p className="relative mt-7 max-w-[54ch] text-[clamp(1rem,1.7vw,1.5rem)] leading-[1.21] font-medium">
                 {card.body}
               </p>
-
-              {/* Decorative, and it must not sit under the copy on a narrow card. */}
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute right-[18px] bottom-[17px] size-[58px] max-nav:hidden ${
-                  card.variant === 'primary' ? 'bg-cream' : 'bg-accent/20'
-                }`}
-              />
             </article>
           ))}
         </div>

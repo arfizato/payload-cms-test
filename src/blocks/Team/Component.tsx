@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { SectionSquares } from '@/components/SectionSquares'
 import { SectionTag } from '@/components/SectionTag'
 
 import { Grid } from './Grid'
@@ -34,9 +35,11 @@ export const Team: React.FC<TeamProps> = ({
       // /a-propos's members are what the homepage's "Découvrir toute l'équipe"
       // points at, so that one carries the anchor.
       id={teaser ? undefined : 'equipe'}
-      className="bg-cream px-gutter py-[clamp(56px,7vw,99px)] text-ink"
+      className={`bg-cream px-gutter py-[clamp(56px,7vw,99px)] text-ink ${teaser ? 'relative isolate' : ''}`}
     >
-      <div className="mx-auto max-w-[1358px]">
+      {teaser && <SectionSquares section="team" />}
+
+      <div>
         {badge && (
           <p className="mb-2">
             <SectionTag tone="light">{badge}</SectionTag>
@@ -53,9 +56,7 @@ export const Team: React.FC<TeamProps> = ({
           </h2>
         )}
 
-        {lede && (
-          <p className="mt-2 max-w-[764px] text-[16px] leading-[1.2] font-medium">{lede}</p>
-        )}
+        {lede && <p className="mt-2 max-w-[764px] text-[16px] leading-[1.2] font-medium">{lede}</p>}
 
         <div className="mt-8">
           {teaser ? (
