@@ -34,9 +34,22 @@ export const ClientLogos: React.FC<ClientLogosProps> = ({
 
   return (
     <section
-      className={`marquee-mask overflow-hidden py-4 nav:py-[46px] ${TONES[tone].band}`}
+      className={`relative isolate overflow-hidden py-4 nav:py-[46px] ${TONES[tone].band}`}
       aria-label="Ils nous font confiance"
     >
+      {tone === 'dark' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden nav:block"
+        >
+          <div className="absolute top-0 left-0 h-[23px] w-[122px] bg-cream/[0.064]" />
+          <div className="absolute top-0 left-[32%] h-[29px] w-[81px] bg-cream/[0.08]" />
+          <div className="absolute top-0 left-[61.6%] h-[23px] w-20 bg-cream/[0.048]" />
+          <div className="absolute bottom-0 left-[2.86%] h-[18px] w-[81px] bg-cream/[0.064]" />
+          <div className="absolute bottom-0 left-[15.2%] h-[38px] w-[81px] bg-cream/[0.064]" />
+        </div>
+      )}
+
       <div
         className="marquee-track flex w-max items-center"
         style={{ ['--marquee-duration' as string]: `${speedSeconds}s` }}

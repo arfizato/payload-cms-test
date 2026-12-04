@@ -103,7 +103,7 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
       <fieldset className="mt-8">
         <legend className="mb-5 text-xs font-normal text-ink">{servicesLabel}</legend>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex max-w-[36rem] flex-wrap gap-2">
           {services.map((service) => {
             const active = selected.includes(service)
 
@@ -113,7 +113,7 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
                 key={service}
                 onClick={() => toggle(service)}
                 aria-pressed={active}
-                className={`h-10 max-w-full rounded-sm border px-2.5 text-xs font-medium transition-colors md:px-4 ${
+                className={`h-10 max-w-full rounded-sm border px-2.5 text-xs font-medium transition-colors md:px-4 lg:max-xl:px-[13px] ${
                   active
                     ? 'border-accent/50 bg-accent/10 text-accent'
                     : 'border-ink/45 bg-[#e5e5e5]/15 text-ink/85 hover:border-ink/75'

@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import React, { useRef, useState } from 'react'
 
+import { SectionSquares } from '@/components/SectionSquares'
 import { SectionTag } from '@/components/SectionTag'
 
 import type { Expertise, ExpertisesProps } from './types'
@@ -124,11 +125,15 @@ export const Expertises: React.FC<ExpertisesProps> = ({ badge, headingLines, ite
   return (
     <section
       id="expertises"
-      className="bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink max-nav:px-[15px] max-nav:py-[50px]"
+      className="relative isolate bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink max-nav:px-[15px] max-nav:py-[50px]"
     >
+      <SectionSquares section="expertises" />
+
       {badge && (
-        <p className="mb-7">
-          <SectionTag tone="light">{badge}</SectionTag>
+        <p className="mb-2 flex max-nav:mb-4">
+          <SectionTag tone="light" size="large">
+            {badge}
+          </SectionTag>
         </p>
       )}
 

@@ -49,7 +49,7 @@ export const News: React.FC<NewsProps> = ({ badge, headingLines, cta, items }) =
       <div className="relative">
         {badge && (
           <p className="mb-7">
-            <SectionTag>{badge}</SectionTag>
+            <SectionTag tone="ink">{badge}</SectionTag>
           </p>
         )}
 

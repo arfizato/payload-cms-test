@@ -2,17 +2,11 @@ import type { Testimonial as PayloadTestimonial } from '@/payload-types'
 
 import type { TestimonialsProps } from './types'
 
-/**
- * The section heading. Code, not content — same decision as `CHROME` in
- * Projects/adapt.ts (see backlog item 18).
- *
- * The design's lede here repeated the team section's text ("Plus de 20
- * experts…"), which does not describe testimonials, so there is none until real
- * copy exists.
- */
+/** Section heading and subtitle from Figma, alongside the Payload testimonials. */
 const CHROME = {
   badge: 'Témoignages clients',
   titleLines: ['Ils nous font confiance'],
+  lede: 'Plus de\u00a020 experts\u00a0avec une moyenne de\u00a010 ans d’expérience\u00a0dans l’espace professionnel, entièrement dédiés à la réussite de votre projet.',
 }
 
 /**

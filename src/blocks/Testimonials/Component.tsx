@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { SectionSquares } from '@/components/SectionSquares'
 import { SectionTag } from '@/components/SectionTag'
 
 import { Carousel } from './Carousel'
@@ -18,30 +19,30 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ badge, titleLines, l
   return (
     <section
       id="temoignages"
-      className="hidden bg-cream px-gutter py-[clamp(56px,8vw,117px)] text-ink nav:block"
+      className="relative isolate hidden bg-cream px-gutter py-[clamp(56px,8vw,117px)] text-ink nav:block"
     >
-      <div className="mx-auto max-w-[1358px]">
-        {badge && (
-          <p className="mb-2">
-            <SectionTag tone="light">{badge}</SectionTag>
-          </p>
-        )}
+      <SectionSquares section="testimonials" />
 
-        {titleLines.length > 0 && (
-          <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.23] font-bold">
-            {titleLines.map((line) => (
-              <span className="block" key={line}>
-                {line}
-              </span>
-            ))}
-          </h2>
-        )}
+      {badge && (
+        <p className="mb-2">
+          <SectionTag tone="light">{badge}</SectionTag>
+        </p>
+      )}
 
-        {lede && <p className="mt-2 max-w-[602px] text-[16px] leading-[1.2] font-medium">{lede}</p>}
+      {titleLines.length > 0 && (
+        <h2 className="text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.23] font-bold">
+          {titleLines.map((line) => (
+            <span className="block" key={line}>
+              {line}
+            </span>
+          ))}
+        </h2>
+      )}
 
-        <div className="mt-8">
-          <Carousel items={items} />
-        </div>
+      {lede && <p className="mt-2 max-w-[602px] text-base leading-[19px] font-medium">{lede}</p>}
+
+      <div className="mt-8">
+        <Carousel items={items} />
       </div>
     </section>
   )

@@ -4,7 +4,7 @@ export type HeroProps = {
   /** Use an array when the design calls for a break between phrases. */
   title: string | readonly string[]
   lede?: string
-  layout?: 'homepage'
+  layout?: 'homepage' | 'projects' | 'actualites' | 'contact' | 'metiers' | 'about'
   /** Omit for a hero that ends on the lede — the Nos métiers frame has no button. */
   cta?: {
     label: string
@@ -23,7 +23,9 @@ export type HeroProps = {
     focalPoint?: string
     /** Optional CSS object-position for the mobile crop. */
     mobileFocalPoint?: string
-    /** Zoom relative to the mobile cover crop, anchored at the top. */
+    /** Zoom relative to the mobile cover crop. */
     mobileZoom?: number
+    /** CSS transform origin for mobile zoom. Defaults to the top center. */
+    mobileOrigin?: string
   }
 }

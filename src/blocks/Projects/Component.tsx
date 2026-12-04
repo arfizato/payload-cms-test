@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { SectionSquares } from '@/components/SectionSquares'
 import { SectionTag } from '@/components/SectionTag'
 
 import { Carousel } from './Carousel'
@@ -13,7 +14,12 @@ export const Projects: React.FC<ProjectsProps> = ({ badge, headingLines, cta, it
   if (items.length === 0) return null
 
   return (
-    <section id="projets" className="bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink">
+    <section
+      id="projets"
+      className="relative isolate bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink"
+    >
+      <SectionSquares section="projects" />
+
       {badge && (
         <p className="mb-7">
           <SectionTag tone="light">{badge}</SectionTag>
@@ -21,7 +27,7 @@ export const Projects: React.FC<ProjectsProps> = ({ badge, headingLines, cta, it
       )}
 
       <div className="mb-[clamp(28px,4vw,44px)] flex flex-wrap items-end justify-between gap-6">
-        <h2 className="text-[clamp(1.9rem,3.4vw,3.2rem)] leading-[1.1] font-bold">
+        <h2 className="text-[clamp(1.9rem,3.4vw,3.2rem)] leading-[1.1]">
           {headingLines.map((line) => (
             <span className="block" key={line}>
               {line}
