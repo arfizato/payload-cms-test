@@ -7,8 +7,9 @@ import type { HeroProps } from './types'
  * Reusable afterwards as seed data — see docs/content-architecture.md.
  */
 export const heroPlaceholder: HeroProps = {
+  layout: 'homepage',
   badge: 'Plusieurs solutions, Une même adresse.',
-  title: 'L’art de réinventer vos espaces professionnels.',
+  title: ["L'art de réinventer vos", 'espaces professionnels.'],
   lede: 'De la conception à la livraison clé en main, Groupe BigArt orchestre chaque détail pour créer des environnements qui reflètent qui vous êtes. Depuis 2008.',
   cta: { label: 'Découvrir nos réalisations', href: '#projets' },
   image: {

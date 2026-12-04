@@ -1,8 +1,10 @@
 export type HeroProps = {
   /** Small pill above the headline. Omit to hide it. */
   badge?: string
-  title: string
+  /** Use an array when the design calls for a break between phrases. */
+  title: string | readonly string[]
   lede?: string
+  layout?: 'homepage'
   /** Omit for a hero that ends on the lede — the Nos métiers frame has no button. */
   cta?: {
     label: string
