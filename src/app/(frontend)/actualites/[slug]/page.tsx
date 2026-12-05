@@ -1,20 +1,27 @@
 import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintext'
-import { RichText } from '@payloadcms/richtext-lexical/react'
+import { JetBrains_Mono } from 'next/font/google'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import { articleImage } from '@/blocks/Articles/Listing'
+import { ArticleSections } from '@/blocks/Articles/Sections'
 import { Contact, adaptContact } from '@/blocks/Contact'
 import { Footer, adaptFooter } from '@/blocks/Footer'
 import { Navbar, navbarPlaceholder } from '@/components/Navbar'
 import { SectionTag } from '@/components/SectionTag'
-import type { Article } from '@/payload-types'
 import config from '@/payload.config'
 import '../../styles.css'
 
 export const dynamic = 'force-dynamic'
+
+const dateFont = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: '500',
+  display: 'swap',
+  preload: false,
+})
 
 const articleDate = new Intl.DateTimeFormat('fr-FR', {
   day: '2-digit',
@@ -22,42 +29,6 @@ const articleDate = new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
   timeZone: 'UTC',
 })
-
-const prose =
-  'max-w-[1040px] text-[clamp(1rem,1.65vw,1.5rem)] leading-relaxed [&_p+p]:mt-4 [&_a]:underline [&_h2]:mt-8 [&_h2]:text-3xl [&_h3]:mt-6 [&_h3]:text-2xl [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6'
-
-type ArticleSection = NonNullable<Article['sections']>[number]
-
-function SectionImages({ images }: { images: ArticleSection['images'] }) {
-  const photos = (images ?? []).flatMap(({ image, caption }) =>
-    typeof image === 'object' && image?.url
-      ? [{ id: image.id, src: image.url, alt: image.alt || '', caption }]
-      : [],
-  )
-
-  if (!photos.length) return null
-
-  return (
-    <div className={`mt-6 grid gap-5 ${photos.length === 2 ? 'md:grid-cols-2' : ''}`}>
-      {photos.map(({ id, src, alt, caption }, index) => (
-        <figure key={`${id}-${index}`}>
-          <div
-            className={`relative overflow-hidden rounded-sm bg-ink/5 ${photos.length === 2 ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[2.5/1]'}`}
-          >
-            <Image
-              src={src}
-              alt={alt}
-              fill
-              sizes={photos.length === 2 ? '(min-width: 768px) 47vw, 95vw' : '95vw'}
-              className="object-cover"
-            />
-          </div>
-          {caption && <figcaption className="mt-2 text-sm text-ink/70">{caption}</figcaption>}
-        </figure>
-      ))}
-    </div>
-  )
-}
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -112,57 +83,69 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const hero = heroMedia?.url
     ? { src: heroMedia.url, alt: heroMedia.alt || '' }
     : articleImage(article)
+  const titleSeparator = article.title.indexOf(': ')
+  const titleLead = titleSeparator >= 0 ? article.title.slice(0, titleSeparator + 1) : article.title
+  const titleRest = titleSeparator >= 0 ? article.title.slice(titleSeparator + 2).trim() : ''
 
   return (
     <>
-      <div className="relative h-[86px] bg-ink">
-        <Navbar {...navbarPlaceholder} activeHref="/actualites" />
+      <div className="relative h-[82px] bg-[#141415] nav:h-[94px] nav:bg-black">
+        <Navbar {...navbarPlaceholder} activeHref="/actualites" variant="article" />
       </div>
-      <article className="bg-cream px-gutter py-[clamp(40px,4.5vw,64px)] text-ink">
-        <header className="mx-auto max-w-[1440px]">
-          <Link href="/actualites#articles" className="text-sm font-medium hover:underline">
-            ← Toutes les actualités
-          </Link>
-          <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.74fr_1fr] lg:gap-[clamp(24px,4vw,56px)]">
-            <h1 className="text-[clamp(2.75rem,6.6vw,6rem)] leading-[1.02] font-bold text-navy">
-              {article.title}
-            </h1>
-            <div>
-              {category && (
-                <p className="inline-flex items-center gap-2 font-medium text-accent">
-                  <span className="size-3 bg-accent" aria-hidden="true" />
-                  {category.title}
-                </p>
+      <article className="bg-[var(--article-paper)] text-ink [--article-paper:#f5f2eb]">
+        <header className="relative isolate bg-[#141415] text-[#e5e5e5] nav:bg-black nav:before:absolute nav:before:inset-x-0 nav:before:bottom-0 nav:before:-z-10 nav:before:h-2.5 nav:before:bg-[var(--article-paper)] nav:before:content-['']">
+          <div className="mx-auto grid max-w-[1440px] items-start gap-8 px-[15px] pt-[17px] pb-16 nav:grid-cols-[minmax(0,829fr)_minmax(0,477fr)] nav:gap-x-[clamp(28px,3.889vw,56px)] nav:gap-y-16 nav:pt-16 nav:pr-[41px] nav:pb-0 nav:pl-[37px]">
+            <h1 className="text-[clamp(2rem,9vw,2.25rem)] leading-[normal] font-bold break-words tracking-[-0.03em] nav:text-[clamp(3.75rem,6.667vw,6rem)] nav:leading-none nav:tracking-[-0.015em]">
+              {titleLead}
+              {titleRest && (
+                <>
+                  {' '}
+                  <span className="block first-letter:uppercase">{titleRest}</span>
+                </>
               )}
-              <p className="mt-4 text-[clamp(1.125rem,1.7vw,1.5rem)] leading-relaxed">
-                {article.excerpt}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-sm font-medium">
-                <time dateTime={article.publishedAt}>
-                  {articleDate.format(new Date(article.publishedAt))}
+            </h1>
+
+            <div className="order-2 flex min-w-0 flex-col gap-4 nav:order-none nav:min-h-72 nav:justify-between nav:gap-[clamp(40px,5.486vw,79px)]">
+              <div className="space-y-4">
+                {category && (
+                  <p className="flex items-center gap-2 text-sm leading-[22px]">
+                    <span className="size-3 flex-none bg-current" aria-hidden="true" />
+                    {category.title}
+                  </p>
+                )}
+                <p className="text-xl leading-6 nav:text-2xl nav:leading-[29px]">
+                  {article.excerpt}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm leading-[18px] font-medium uppercase nav:text-xl nav:leading-[26px]">
+                <time
+                  dateTime={article.publishedAt}
+                  className={`inline-flex items-center gap-2 ${dateFont.className}`}
+                >
+                  <span className="size-[13px] flex-none bg-current" aria-hidden="true" />
+                  {articleDate.format(new Date(article.publishedAt)).replaceAll('/', '.')}
                 </time>
-                <span>{readingMinutes} min de lecture</span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="size-[13px] flex-none bg-current" aria-hidden="true" />
+                  {readingMinutes} min de lecture
+                </span>
               </div>
             </div>
-          </div>
-          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-sm md:mt-16 md:aspect-[1362/620]">
-            <Image {...hero} fill priority sizes="95vw" className="object-cover" />
+
+            <div className="relative order-1 aspect-[372/357] overflow-hidden rounded-sm nav:order-none nav:col-span-2 nav:aspect-[1362/467]">
+              <Image
+                {...hero}
+                fill
+                priority
+                quality={82}
+                sizes="(min-width: 1440px) 1564px, (min-width: 900px) 110vw, 95vw"
+                className="object-cover object-[32%_center] nav:scale-[1.1483] nav:object-[center_44%]"
+              />
+            </div>
           </div>
         </header>
 
-        <div className="mx-auto mt-[clamp(48px,8vw,128px)] max-w-[1440px] space-y-[clamp(40px,6vw,88px)]">
-          {sections.map((section, index) => (
-            <section key={section.id ?? index}>
-              <h2 className="mb-4 flex items-start gap-3 font-sans text-[clamp(1.25rem,1.7vw,1.5rem)] leading-tight font-bold text-accent">
-                <span className="mt-1 size-4 flex-none bg-accent md:size-6" aria-hidden="true" />
-                {section.title}
-              </h2>
-              <RichText data={section.body} className={prose} />
-              <SectionImages images={section.images} />
-            </section>
-          ))}
-          {!sections.length && article.body && <RichText data={article.body} className={prose} />}
-        </div>
+        <ArticleSections sections={sections} body={article.body} />
       </article>
 
       {related.length > 0 && (

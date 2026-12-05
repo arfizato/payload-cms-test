@@ -119,6 +119,15 @@ const layouts = {
       { x: 1210, y: 817, width: 80, height: 80, opacity: 0.15 },
     ],
   },
+  articleImportant: {
+    position: 'top-0 left-[calc(50%_-_543px)]',
+    squares: [
+      ...sharedSquares.filter(({ y }) => y !== 332),
+      ...leftSquares.filter(({ y }) => y === 91 || y === 92),
+      ...rightSquares,
+      { x: 807, y: 817, width: 80, height: 80, opacity: 0.5 },
+    ],
+  },
 } satisfies Record<string, { position: string; squares: Square[] }>
 
 const viewportClasses = {
