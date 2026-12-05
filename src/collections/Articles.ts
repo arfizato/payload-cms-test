@@ -1,4 +1,4 @@
-import { slugField, ValidationError, type CollectionConfig } from 'payload'
+import { slugField, ValidationError, validations, type CollectionConfig } from 'payload'
 
 import { adminOnly, canEdit, canEditSection, hideUnless } from '@/access'
 import { GROUP } from '@/admin/i18n'
@@ -107,18 +107,39 @@ export const Articles: CollectionConfig = {
       },
       admin: { initCollapsed: true },
       fields: [
+        {
+          name: 'layout',
+          type: 'select',
+          label: { fr: 'Type de section', en: 'Section type' },
+          defaultValue: 'grid',
+          options: [
+            { value: 'grid', label: { fr: 'Grille', en: 'Grid' } },
+            { value: 'carousel', label: { fr: 'Carrousel', en: 'Carousel' } },
+            { value: 'important', label: { fr: 'Important', en: 'Important' } },
+          ],
+          admin: {
+            description: {
+              fr: 'Grille : jusqu’à 4 images. Carrousel : défilement sans limite d’images. Important : section pleine largeur avec jusqu’à 4 images.',
+              en: 'Grid: up to 4 images. Carousel: slides without an image limit. Important: full-width section with up to 4 images.',
+            },
+          },
+        },
         { name: 'title', type: 'text', required: true, label: { fr: 'Titre', en: 'Heading' } },
         { name: 'body', type: 'richText', required: true, label: { fr: 'Texte', en: 'Body' } },
         {
           name: 'images',
           type: 'array',
-          maxRows: 2,
           labels: { singular: 'Image', plural: 'Images' },
-          admin: {
-            description: {
-              fr: 'Une image s’affiche en pleine largeur. Deux images s’affichent côte à côte sur ordinateur.',
-              en: 'One image displays full width. Two images sit side by side on desktop.',
-            },
+          validate: (value, options) => {
+            const { siblingData } = options
+            const carousel =
+              siblingData && 'layout' in siblingData && siblingData.layout === 'carousel'
+            return validations.array(value, {
+              ...options,
+              maxRows: carousel ? undefined : 4,
+              minRows: carousel ? 1 : undefined,
+              required: carousel,
+            })
           },
           fields: [
             { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Image' },

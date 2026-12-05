@@ -438,6 +438,10 @@ export interface Article {
   publishedAt: string;
   sections?:
     | {
+        /**
+         * Grid: up to 4 images. Carousel: slides without an image limit. Important: full-width section with up to 4 images.
+         */
+        layout?: ('grid' | 'carousel' | 'important') | null;
         title: string;
         body: {
           root: {
@@ -454,9 +458,6 @@ export interface Article {
           };
           [k: string]: unknown;
         };
-        /**
-         * One image displays full width. Two images sit side by side on desktop.
-         */
         images?:
           | {
               image: number | Media;
@@ -870,6 +871,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   sections?:
     | T
     | {
+        layout?: T;
         title?: T;
         body?: T;
         images?:
