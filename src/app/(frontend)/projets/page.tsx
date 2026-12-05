@@ -5,7 +5,7 @@ import config from '@/payload.config'
 import { ClientLogos, adaptClientLogos } from '@/blocks/ClientLogos'
 import { Contact, adaptContact } from '@/blocks/Contact'
 import { Footer, adaptFooter } from '@/blocks/Footer'
-import { Hero } from '@/blocks/Hero'
+import { Hero, type HeroProps } from '@/blocks/Hero'
 import { adaptProjects, ProjectsGrid } from '@/blocks/Projects'
 import { Navbar, navbarPlaceholder } from '@/components/Navbar'
 import { asset } from '@/utilities/asset'
@@ -20,9 +20,10 @@ import '../styles.css'
  */
 export const dynamic = 'force-static'
 
-const hero = {
+const hero: HeroProps = {
+  layout: 'projects',
   badge: 'Nos projets',
-  title: 'Des espaces qui parlent d’eux-mêmes.',
+  title: "Des espaces qui parlent d'eux-mêmes.",
   lede: 'Plus de 1 000 projets livrés depuis 2008. Multinationales, banques, industrie, santé. Chaque réalisation est unique. Chaque espace raconte son client.',
   cta: { label: 'Découvrir nos réalisations', href: '#realisations' },
   image: {

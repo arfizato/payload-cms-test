@@ -2,54 +2,38 @@ import React from 'react'
 
 import type { FounderQuoteProps } from './types'
 
-/**
- * The founder's quote on /a-propos: an outlined card on an ink band.
- *
- * Server component.
- *
- * Built from the design's second version ("Quote section", under the À propos
- * frame), which answered feedback to make the quote bigger and easier to read:
- * the text went from ~18px to 24px, the card widened to 1060px, and the name
- * moved out of the card into a red plate sitting on its top edge, so it reads
- * as the caption before the quote rather than a footnote after it.
- *
- * The card repeats the band's own background rather than being transparent — it
- * has to mask the lattice behind it, which is what the design shows.
- *
- * The squares are decorative. Their positions are percentages of the band
- * rather than the design's pixel offsets, so the composition survives the
- * responsive padding instead of drifting out of frame.
- */
+/** The founder's quote on /a-propos, with the signature attached below it. */
 export const FounderQuote: React.FC<FounderQuoteProps> = ({ quote, author }) => {
   if (!quote) return null
 
   return (
-    <section className="lattice relative overflow-hidden bg-ink px-gutter py-[clamp(72px,12.6vw,182px)]">
+    <section className="lattice lattice--founder relative overflow-hidden bg-[#141415] pt-[89px] pr-[18px] pb-[89px] pl-[17px] nav:px-gutter nav:py-[clamp(112px,12.66vw,182.33px)]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Bottom left, at full strength in the design. */}
-        <div className="absolute top-[80.7%] left-[8.9%] size-20 bg-accent/75" />
-        <div className="absolute top-[92.9%] left-[3.3%] size-20 bg-accent/75" />
-        {/* Top right, faint. */}
-        <div className="absolute top-[7.5%] left-[87.2%] size-20 bg-accent/20" />
-        <div className="absolute top-[7.5%] left-[92.8%] size-20 bg-accent/20" />
-        <div className="absolute top-[19.8%] left-[92.8%] size-20 bg-accent/20" />
+        <div className="absolute bottom-[74px] left-32 hidden h-20 w-[81px] bg-accent/75 nav:block" />
+        <div className="absolute bottom-0.5 -left-[18px] h-20 w-[81px] bg-accent/75 nav:-bottom-1.5 nav:left-[47px]" />
+        <div className="absolute top-11 -right-2 h-20 w-[81px] bg-accent/75 nav:hidden" />
+        <div className="absolute top-[131px] right-[14px] h-[163px] w-[81px] bg-accent/20 nav:hidden" />
       </div>
 
-      <figure className="relative mx-auto flex w-[1060px] max-w-full flex-col items-start">
-        <figcaption className="flex flex-col gap-2.5 border border-accent bg-accent/[0.36] p-4 text-white">
-          <span className="font-serif text-[clamp(1.125rem,1.5vw,1.335rem)] leading-none font-bold">
-            {author.name}
-          </span>
+      <figure className="relative isolate mx-auto flex w-full max-w-[1060px] flex-col items-end nav:translate-x-[7px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden nav:block"
+        >
+          <div className="absolute -top-[51px] -right-[81px] h-20 w-[162px] bg-accent/20" />
+          <div className="absolute top-[29px] left-full h-[83px] w-[81px] bg-accent/20" />
+        </div>
+
+        <blockquote className="flex min-h-[388px] w-full items-center rounded-br-md bg-[#141415] p-8 text-xl leading-6 font-medium text-white shadow-[26.694px_18.686px_26.694px_rgba(0,0,0,0.08)] inset-shadow-[0_0_0_1.335px_var(--color-accent)] nav:min-h-56 nav:text-2xl nav:leading-[29px]">
+          <p>{quote}</p>
+        </blockquote>
+
+        <figcaption className="flex min-h-[73px] w-full flex-col justify-center gap-0.5 rounded-b-md border border-t-0 border-accent bg-accent/[0.36] px-4 py-2.5 text-white nav:w-[335px]">
+          <span className="font-serif text-[21.355px] leading-[26px] font-bold">{author.name}</span>
           {author.role && (
-            <span className="text-[clamp(0.9375rem,1.3vw,1.168rem)] leading-none font-medium">
-              {author.role}
-            </span>
+            <span className="text-[18.686px] leading-[23px] font-medium">{author.role}</span>
           )}
         </figcaption>
-
-        <blockquote className="w-full border-[1.33px] border-accent bg-ink p-[clamp(20px,2.2vw,32px)] text-[clamp(1.125rem,1.67vw,1.5rem)] leading-[1.2] font-medium text-white shadow-[20px_14px_40px_rgba(0,0,0,0.08)]">
-          {quote}
-        </blockquote>
       </figure>
     </section>
   )

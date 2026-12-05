@@ -24,10 +24,11 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
       current.includes(service) ? current.filter((s) => s !== service) : [...current, service],
     )
 
-  const row = 'flex flex-col gap-2 border-b border-ink/10 py-5 md:flex-row md:items-center md:gap-8'
-  const label = 'w-[130px] shrink-0 text-[14px] font-normal text-ink'
+  const row =
+    'grid min-h-[51px] grid-cols-[38%_minmax(0,1fr)] py-2 lg:min-h-[72px] lg:grid-cols-[127px_minmax(0,1fr)] lg:gap-5 lg:py-3'
+  const label = 'min-w-0 pr-2 text-sm font-normal text-ink'
   const input =
-    'w-full bg-transparent text-[clamp(1.25rem,2.2vw,2rem)] font-semibold text-ink outline-none placeholder:text-ink/40'
+    'min-w-0 w-full rounded-sm bg-transparent text-base font-semibold text-ink placeholder:text-ink/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:text-[clamp(1.25rem,2.2vw,2rem)]'
 
   // The asterisk is for sighted users; the `required` attribute on the input is
   // what screen readers announce, so the mark itself is hidden from them.
@@ -41,7 +42,7 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
         e.preventDefault()
       }}
     >
-      <div className={row}>
+      <div className={`${row} items-center`}>
         <label className={label} htmlFor="contact-name">
           {fields.name.label}
           {requiredMark}
@@ -56,7 +57,7 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
         />
       </div>
 
-      <div className={row}>
+      <div className={`${row} items-center`}>
         <label className={label} htmlFor="contact-company">
           {fields.company.label}
           {requiredMark}
@@ -71,7 +72,7 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
         />
       </div>
 
-      <div className={row}>
+      <div className={`${row} items-center`}>
         <label className={label} htmlFor="contact-email">
           {fields.email.label}
           {requiredMark}
@@ -86,12 +87,12 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
         />
       </div>
 
-      <div className={`${row} md:items-start`}>
-        <label className={`${label} md:pt-2`} htmlFor="contact-message">
+      <div className={`${row} items-start`}>
+        <label className={label} htmlFor="contact-message">
           {fields.message.label}
         </label>
         <textarea
-          className={`${input} resize-none leading-[1.22]`}
+          className={`${input} h-20 resize-none leading-tight lg:h-[188px]`}
           id="contact-message"
           name="message"
           rows={3}
@@ -100,11 +101,9 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
       </div>
 
       <fieldset className="mt-8">
-        <legend className="mb-5 text-[12px] font-normal tracking-[1.95px] text-ink">
-          {servicesLabel}
-        </legend>
+        <legend className="mb-5 text-xs font-normal text-ink">{servicesLabel}</legend>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex max-w-[36rem] flex-wrap gap-2">
           {services.map((service) => {
             const active = selected.includes(service)
 
@@ -114,10 +113,10 @@ export const Form: React.FC<Props> = ({ fields, servicesLabel, services, formId 
                 key={service}
                 onClick={() => toggle(service)}
                 aria-pressed={active}
-                className={`h-10 rounded-md border px-4 text-[12px] font-medium transition-colors ${
+                className={`h-10 max-w-full rounded-sm border px-2.5 text-xs font-medium transition-colors md:px-4 lg:max-xl:px-[13px] ${
                   active
                     ? 'border-accent/50 bg-accent/10 text-accent'
-                    : 'border-ink/15 bg-white/50 text-ink/85 hover:border-ink/35'
+                    : 'border-ink/45 bg-[#e5e5e5]/15 text-ink/85 hover:border-ink/75'
                 }`}
               >
                 {service}

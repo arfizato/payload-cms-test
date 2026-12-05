@@ -5,7 +5,7 @@ import config from '@/payload.config'
 import { ClientLogos, adaptClientLogos } from '@/blocks/ClientLogos'
 import { Contact, adaptContact } from '@/blocks/Contact'
 import { Footer, adaptFooter } from '@/blocks/Footer'
-import { Hero } from '@/blocks/Hero'
+import { Hero, type HeroProps } from '@/blocks/Hero'
 import { Metiers, adaptMetiers } from '@/blocks/Metiers'
 import { Navbar, navbarPlaceholder } from '@/components/Navbar'
 import { asset } from '@/utilities/asset'
@@ -28,14 +28,15 @@ export const dynamic = 'force-static'
  * Hardcoded like the /projets hero, by the same decision: this is the page's
  * typography, not content an editor should be able to reflow.
  *
- * One catch worth knowing — "Six Expertises" is a literal. The Services
+ * One catch worth knowing — "Six expertises" is a literal. The Services
  * collection decides how many there actually are, so publishing a seventh métier
  * makes this line wrong and nothing will warn anyone.
  */
-const hero = {
+const hero: HeroProps = {
+  layout: 'metiers',
   badge: 'Nos métiers',
-  title: 'Six Expertises. Une Seule Responsabilité.',
-  lede: 'Groupe BigArt est le seul acteur en Tunisie à couvrir l’intégralité de la chaîne d’aménagement professionnel — de la conception à la pose terrain, avec des produits certifiés européens.',
+  title: 'Six expertises. Une seule responsabilité.',
+  lede: "Groupe BigArt est le seul acteur en Tunisie à couvrir l'intégralité de la chaîne d'aménagement professionnel — de la conception à la pose terrain, avec des produits certifiés européens.",
   // No CTA in this frame; the hero ends on the lede.
   image: {
     src: asset('/metiers_hero.webp'),

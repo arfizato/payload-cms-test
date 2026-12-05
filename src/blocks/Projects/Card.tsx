@@ -3,47 +3,12 @@ import React from 'react'
 
 import type { ProjectCardData } from './types'
 
-const Corner: React.FC<{ size: number }> = ({ size }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    className="flex-none -scale-x-100"
-  >
-    <path
-      d="M4 4v5a4 4 0 004 4h12M15 9l5 4-5 4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
-
-/**
- * Same card, two looks — a variant rather than a second component, per
- * docs/content-architecture.md ("one section, several looks → variant").
- *
- * The index page is a wall of cards, so the design dials the link down to the
- * muted grey. The carousel sits under a heading with only two cards showing,
- * and keeps the red.
- */
-const VARIANTS = {
-  carousel: {
-    link: 'text-[12px] tracking-[0.14em] text-accent',
-    label: 'Lire',
-    icon: 14,
-  },
-  index: {
-    link: 'text-[14px] text-muted',
-    label: 'Voire le projet',
-    icon: 16,
-  },
+const IMAGE_SHAPES = {
+  carousel: 'aspect-[4/3]',
+  index: 'aspect-[372/253] rounded-sm lg:aspect-[437/253]',
 } as const
 
-export type ProjectCardVariant = keyof typeof VARIANTS
+export type ProjectCardVariant = keyof typeof IMAGE_SHAPES
 
 /**
  * One project card. Shared by the homepage carousel and the /projets grid so the
@@ -57,9 +22,10 @@ export const ProjectCard: React.FC<{
   project: ProjectCardData
   sizes?: string
   variant?: ProjectCardVariant
-}> = ({ project, sizes = '(max-width: 768px) 100vw, 46vw', variant = 'carousel' }) => (
-  <article className="flex flex-col">
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/5">
+  className?: string
+}> = ({ project, sizes = '(max-width: 768px) 100vw, 46vw', variant = 'carousel', className }) => (
+  <article className={`flex min-w-0 flex-col ${className ?? ''}`}>
+    <div className={`relative w-full overflow-hidden bg-ink/5 ${IMAGE_SHAPES[variant]}`}>
       <Image
         className="object-cover"
         src={project.image.src}
@@ -70,13 +36,7 @@ export const ProjectCard: React.FC<{
       />
     </div>
 
-    {/*
-      The meta row: sector on the left, the métier tags on the right.
-
-      The tags used to sit under the summary as padded pills; the client read
-      those as buttons. They are now hashtags — a tight 10% wash, no rounding,
-      no padding to speak of — so they read as labels, which is what they are.
-    */}
+    {/* The compact tags sit beside the sector on desktop and in the homepage carousel. */}
     {(project.sector || project.city || project.tags.length > 0) && (
       <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         {(project.sector || project.city) && (
@@ -87,7 +47,9 @@ export const ProjectCard: React.FC<{
         )}
 
         {project.tags.length > 0 && (
-          <ul className="ml-auto flex max-w-[60%] flex-wrap justify-end gap-x-2 gap-y-1.5 max-sm:ml-0 max-sm:max-w-none max-sm:justify-start">
+          <ul
+            className={`ml-auto flex max-w-[60%] flex-wrap justify-end gap-x-2 gap-y-1.5 max-sm:ml-0 max-sm:max-w-none max-sm:justify-start ${variant === 'index' ? 'max-md:hidden' : ''}`}
+          >
             {project.tags.map((tag) => (
               <li
                 className="bg-accent/10 p-0.5 text-[12px] leading-[12px] font-semibold text-accent"
@@ -109,12 +71,17 @@ export const ProjectCard: React.FC<{
       <p className="mt-1 max-w-[52ch] text-[15px] leading-[1.5] text-ink/80">{project.summary}</p>
     )}
 
-    <a
-      className={`mt-4 inline-flex items-center gap-2 font-medium uppercase transition-opacity hover:opacity-70 ${VARIANTS[variant].link}`}
-      href={project.href}
-    >
-      <Corner size={VARIANTS[variant].icon} />
-      {VARIANTS[variant].label}
-    </a>
+    {variant === 'index' && project.tags.length > 0 && (
+      <ul className="mt-3 flex flex-wrap gap-2 md:hidden" aria-label="Métiers">
+        {project.tags.map((tag) => (
+          <li
+            key={tag}
+            className="rounded-sm border border-navy/40 px-3 py-2 text-xs font-medium text-navy"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
+    )}
   </article>
 )

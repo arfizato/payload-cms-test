@@ -5,7 +5,7 @@ import config from '@/payload.config'
 import { ClientLogos, adaptClientLogos } from '@/blocks/ClientLogos'
 import { Contact, adaptContact } from '@/blocks/Contact'
 import { Footer, adaptFooter } from '@/blocks/Footer'
-import { Hero } from '@/blocks/Hero'
+import { Hero, type HeroProps } from '@/blocks/Hero'
 import { Navbar, navbarPlaceholder } from '@/components/Navbar'
 import { asset } from '@/utilities/asset'
 import '../styles.css'
@@ -21,7 +21,8 @@ import '../styles.css'
 export const dynamic = 'force-static'
 
 /** Hardcoded like the other page heroes: this is typography, not editable copy. */
-const hero = {
+const hero: HeroProps = {
+  layout: 'contact',
   badge: 'Contact',
   title: 'Parlons de votre projet.',
   lede: 'Notre équipe vous répond sous 48h. Décrivez-nous vos besoins et nous revenons vers vous avec une première approche adaptée.',
@@ -30,6 +31,7 @@ const hero = {
   image: {
     src: asset('/contact-hero.webp'),
     alt: 'Bureaux cloisonnés de verre le long d’un couloir',
+    mobileFocalPoint: '36.7% center',
   },
 }
 
@@ -47,7 +49,7 @@ export default async function ContactPage() {
     <>
       <Navbar {...navbarPlaceholder} activeHref="/contact" />
       <Hero {...hero} />
-      <ClientLogos {...adaptClientLogos(clientsResult.docs)} tone="dark" />
+      <ClientLogos {...adaptClientLogos(clientsResult.docs)} tone="light" />
       <Contact {...adaptContact(siteInfo)} />
       <Footer {...adaptFooter(footerDoc, servicesResult.docs, siteInfo)} />
     </>

@@ -18,15 +18,19 @@ import type { MetierPhoto } from './types'
  * this one sits beside the copy describing it, and moving under the reader is
  * the wrong behaviour.
  */
-export const PhotoCarousel: React.FC<{ photos: MetierPhoto[]; priority?: boolean }> = ({
-  photos,
-  priority = false,
-}) => {
+export const PhotoCarousel: React.FC<{
+  photos: MetierPhoto[]
+  desktopAspectRatio?: string
+  priority?: boolean
+}> = ({ photos, desktopAspectRatio = '798 / 670', priority = false }) => {
   const [index, setIndex] = useState(0)
   const current = photos[Math.min(index, photos.length - 1)]
 
   return (
-    <div className="relative aspect-[798/670] w-full overflow-hidden rounded">
+    <div
+      className="relative aspect-[372/573] w-full overflow-hidden rounded max-lg:max-h-[573px] lg:[aspect-ratio:var(--metier-photo-ratio)]"
+      style={{ '--metier-photo-ratio': desktopAspectRatio } as React.CSSProperties}
+    >
       {photos.map((photo, i) => (
         <Image
           key={photo.src + i}

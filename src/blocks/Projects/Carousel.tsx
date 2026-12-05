@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useSyncExternalStore } from 'react'
 
 import { CarouselArrow } from '@/components/CarouselArrow'
 
@@ -8,6 +8,16 @@ import { ProjectCard } from './Card'
 import type { ProjectCardData } from './types'
 
 const AUTOPLAY_MS = 5000
+const TWO_CARD_VIEWPORT = '(width >= 48rem)'
+
+function subscribeToViewport(listener: () => void) {
+  const viewport = window.matchMedia(TWO_CARD_VIEWPORT)
+  viewport.addEventListener('change', listener)
+  return () => viewport.removeEventListener('change', listener)
+}
+
+const showsTwoCards = () => window.matchMedia(TWO_CARD_VIEWPORT).matches
+const serverShowsTwoCards = () => true
 
 /**
  * Two cards visible, sliding one at a time.
@@ -24,10 +34,8 @@ const AUTOPLAY_MS = 5000
 export const Carousel: React.FC<{ items: ProjectCardData[] }> = ({ items }) => {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-
-  // Clamped to whatever the current viewport shows; the desktop case (2) is the
-  // constraining one, and on mobile the last slide simply sits flush.
-  const lastIndex = Math.max(0, items.length - 2)
+  const twoCards = useSyncExternalStore(subscribeToViewport, showsTwoCards, serverShowsTwoCards)
+  const lastIndex = Math.max(0, items.length - (twoCards ? 2 : 1))
   const current = Math.min(index, lastIndex)
 
   useEffect(() => {
@@ -94,7 +102,7 @@ export const Carousel: React.FC<{ items: ProjectCardData[] }> = ({ items }) => {
           {items.map((project) => (
             <div
               className="w-[var(--slide)] shrink-0 pr-0 md:pr-[clamp(24px,3vw,44px)]"
-              key={project.href + project.title}
+              key={project.id}
             >
               <ProjectCard project={project} />
             </div>

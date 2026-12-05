@@ -9,10 +9,7 @@ export type AboutStoryProps = {
    * rather than left to wrapping.
    */
   titleLines: string[]
-  /**
-   * Body copy. The design sets these as one dense block with no gap between
-   * paragraphs, so they are separate entries for semantics, not for spacing.
-   */
+  /** Body copy, one entry per paragraph. */
   paragraphs: string[]
   image: {
     src: string

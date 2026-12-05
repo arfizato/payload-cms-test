@@ -10,7 +10,7 @@ export type ContactProps = {
   map: {
     /** Geocoded by the map provider, so no coordinates are hard-coded here. */
     query: string
-    /** Accessible name for the embedded frame. */
+    /** Accessible location label for the map link. */
     label: string
   }
   fields: {

@@ -11,13 +11,13 @@ import type { ClientLogosProps } from './types'
 const REPEAT = 3
 
 /**
- * Logos are uploaded in their brand colours. On the dark band `brightness-0`
+ * Logos are uploaded in their brand colours. On the desktop dark band `brightness-0`
  * flattens each one to black and `invert` turns that to white, so every brand
  * reads as one knocked-out set without anyone preparing white versions.
  */
 const TONES = {
-  light: { band: 'bg-cream', logo: 'opacity-70 grayscale' },
-  dark: { band: 'bg-ink', logo: 'opacity-80 brightness-0 invert' },
+  light: { band: 'bg-cream', logo: 'opacity-80 grayscale nav:opacity-70' },
+  dark: { band: 'bg-cream nav:bg-ink', logo: 'opacity-80 grayscale nav:brightness-0 nav:invert' },
 } as const
 
 export const ClientLogos: React.FC<ClientLogosProps> = ({
@@ -34,9 +34,22 @@ export const ClientLogos: React.FC<ClientLogosProps> = ({
 
   return (
     <section
-      className={`marquee-mask overflow-hidden py-[46px] ${TONES[tone].band}`}
+      className={`relative isolate overflow-hidden py-4 nav:py-[46px] ${TONES[tone].band}`}
       aria-label="Ils nous font confiance"
     >
+      {tone === 'dark' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden nav:block"
+        >
+          <div className="absolute top-0 left-0 h-[23px] w-[122px] bg-cream/[0.064]" />
+          <div className="absolute top-0 left-[32%] h-[29px] w-[81px] bg-cream/[0.08]" />
+          <div className="absolute top-0 left-[61.6%] h-[23px] w-20 bg-cream/[0.048]" />
+          <div className="absolute bottom-0 left-[2.86%] h-[18px] w-[81px] bg-cream/[0.064]" />
+          <div className="absolute bottom-0 left-[15.2%] h-[38px] w-[81px] bg-cream/[0.064]" />
+        </div>
+      )}
+
       <div
         className="marquee-track flex w-max items-center"
         style={{ ['--marquee-duration' as string]: `${speedSeconds}s` }}
@@ -47,9 +60,7 @@ export const ClientLogos: React.FC<ClientLogosProps> = ({
 
           const image = (
             <Image
-              // 48px, the design's logo row height. Feedback asked for bigger
-              // logos on every page; this was 44.
-              className={`marquee-item h-12 w-auto ${TONES[tone].logo}`}
+              className={`marquee-item h-8 w-auto nav:h-12 ${TONES[tone].logo}`}
               src={logo.src}
               alt={logo.alt}
               width={logo.width}

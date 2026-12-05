@@ -32,7 +32,7 @@
      the "Des produits certifiés" cards. Feedback asked for a success colour in
      place of the navy those strips used; a deep green keeps the white label at
      the same contrast the navy had. */
-  --color-success: #2d6a4f;
+  --color-success: #1e6b43;
   /* The orange of the testimonial star ratings, from the design. Stars only. */
   --color-rating: #ff7f22;
 
@@ -84,12 +84,26 @@
         rgba(9, 11, 13, 0.18) 68%,
         rgba(9, 11, 13, 0.05) 100%
       );
+
+    @variant max-nav {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 11, 13, 0.4) 0%,
+        rgba(9, 11, 13, 0.3) 45%,
+        rgba(9, 11, 13, 0.65) 100%
+      );
+    }
   }
 
-  /* Soft edges so logos fade in and out rather than popping at the boundary. */
-  .marquee-mask {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  .hero-scrim--homepage {
+    --hero-fade-start: 86.133%;
+    background:
+      linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)),
+      linear-gradient(transparent var(--hero-fade-start), white 100%);
+
+    @variant max-nav {
+      --hero-fade-start: 84%;
+    }
   }
 
   .marquee-track {
@@ -104,6 +118,10 @@
    */
   .marquee-item {
     margin-right: 96px;
+
+    @variant max-nav {
+      margin-right: 32px;
+    }
   }
 
   @keyframes marquee {
@@ -142,6 +160,11 @@
     --lattice-y: rgba(23, 24, 23, 0.07);
   }
 
+  .lattice--founder {
+    --lattice-x: rgb(245 242 235 / 5%);
+    --lattice-y: rgb(245 242 235 / 5%);
+  }
+
   .lattice::before {
     content: '';
     position: absolute;
@@ -150,6 +173,12 @@
     background-image:
       repeating-linear-gradient(to right, var(--lattice-x) 0 1.26px, transparent 1.26px 80.69px),
       repeating-linear-gradient(to bottom, var(--lattice-y) 0 1.26px, transparent 1.26px 80.69px);
+  }
+
+  .lattice--founder::before {
+    background-position:
+      47px 0,
+      0 53px;
   }
 
   /*

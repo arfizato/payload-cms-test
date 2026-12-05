@@ -3,11 +3,6 @@ export type Entity = {
   /** One line under the name — what the entity does. */
   tagline: string
   description: string
-  /**
-   * Two of the four cards are tinted in the design. `accent` leans red,
-   * `ember` leans orange; the rest stay flat. Presentation only.
-   */
-  tint?: 'accent' | 'ember'
 }
 
 export type EntitiesProps = {
