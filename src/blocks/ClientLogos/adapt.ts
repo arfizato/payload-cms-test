@@ -1,7 +1,15 @@
 import type { Client as PayloadClient } from '@/payload-types'
 
 import { clientLogosPlaceholder } from './placeholder'
-import type { ClientLogosProps } from './types'
+import type { ClientLogo, ClientLogosProps } from './types'
+
+// Match the artwork, so a replacement upload uses its own tones.
+const darkTreatments = new Map<string, ClientLogo['darkTreatment']>([
+  ['inetum.webp', 'brighten'],
+  ['bh.webp', 'brighten'],
+  ['mcpharma.webp', 'brighten'],
+  ['sofrecom.webp', 'light-background'],
+])
 
 /**
  * Payload documents → component props.
@@ -23,6 +31,7 @@ export const adaptClientLogos = (docs: PayloadClient[]): ClientLogosProps => ({
         width: media.width ?? 200,
         height: media.height ?? 48,
         href: doc.website || undefined,
+        darkTreatment: darkTreatments.get(media.filename?.toLowerCase() ?? ''),
       },
     ]
   }),

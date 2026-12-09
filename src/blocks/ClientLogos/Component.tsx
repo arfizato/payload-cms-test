@@ -10,14 +10,14 @@ import type { ClientLogosProps } from './types'
  */
 const REPEAT = 3
 
-/**
- * Logos are uploaded in their brand colours. On the desktop dark band `brightness-0`
- * flattens each one to black and `invert` turns that to white, so every brand
- * reads as one knocked-out set without anyone preparing white versions.
- */
 const TONES = {
   light: { band: 'bg-cream', logo: 'opacity-80 grayscale nav:opacity-70' },
-  dark: { band: 'bg-cream nav:bg-ink', logo: 'opacity-80 grayscale nav:brightness-0 nav:invert' },
+  dark: { band: 'bg-cream nav:bg-ink', logo: 'opacity-80 grayscale nav:opacity-100' },
+} as const
+
+const DARK_TREATMENTS = {
+  brighten: 'nav:brightness-[2.75]',
+  'light-background': 'nav:[filter:grayscale(1)_invert(1)_brightness(1.4)_contrast(1.35)]',
 } as const
 
 export const ClientLogos: React.FC<ClientLogosProps> = ({
@@ -51,16 +51,18 @@ export const ClientLogos: React.FC<ClientLogosProps> = ({
       )}
 
       <div
-        className="marquee-track flex w-max items-center"
+        className={`marquee-track flex w-max items-center ${tone === 'dark' ? 'nav:mix-blend-screen' : ''}`}
         style={{ ['--marquee-duration' as string]: `${speedSeconds}s` }}
       >
         {track.map((logo, i) => {
           // The duplicates are decorative repeats of the same brands.
           const duplicate = i >= items.length
+          const treatment =
+            tone === 'dark' && logo.darkTreatment ? DARK_TREATMENTS[logo.darkTreatment] : ''
 
           const image = (
             <Image
-              className={`marquee-item h-8 w-auto nav:h-12 ${TONES[tone].logo}`}
+              className={`marquee-item h-8 w-auto nav:h-12 ${TONES[tone].logo} ${treatment}`}
               src={logo.src}
               alt={logo.alt}
               width={logo.width}
