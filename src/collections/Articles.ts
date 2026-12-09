@@ -20,6 +20,9 @@ export const Articles: CollectionConfig = {
     hidden: hideUnless('articles'),
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishedAt', '_status'],
+    livePreview: {
+      url: ({ data }) => (data.id ? `/preview/articles/${encodeURIComponent(data.id)}` : null),
+    },
   },
   hooks: {
     beforeChange: [
