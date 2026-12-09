@@ -4,18 +4,15 @@ import Link from 'next/link'
 import { SectionTag } from '@/components/SectionTag'
 import type { Article, ArticleCategory } from '@/payload-types'
 
+import { articleImage } from './image'
+
 const dateFormat = new Intl.DateTimeFormat('fr-TN', {
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
 })
 
-const desktopImageRatios = ['lg:aspect-[437/591]', 'lg:aspect-[437/733]', 'lg:aspect-[404/442]']
-
-export function articleImage(article: Article) {
-  const image = typeof article.image === 'object' ? article.image : null
-  return { src: image?.url || '/about-hero.webp', alt: image?.alt || '' }
-}
+const desktopImageRatios = ['aspect-[437/591]', 'aspect-[437/733]', 'aspect-[404/442]']
 
 function listingHref(category?: number | string, visible?: number) {
   const params = new URLSearchParams()
@@ -63,49 +60,30 @@ export function ArticleListing({ articles, categories, active, total, visible }:
       </nav>
 
       {articles.length ? (
-        <div className="grid gap-x-[clamp(24px,2.8vw,40px)] gap-y-10 md:grid-cols-2 lg:grid-cols-[1fr_1fr_0.925fr]">
-          {articles.map((article, index) => {
-            const category = typeof article.category === 'object' ? article.category : null
-            return (
-              <article
-                key={article.id}
-                className={`min-w-0 ${index === 1 ? 'lg:mt-10' : ''} ${visible === undefined && index >= 3 ? 'hidden md:block' : ''}`}
+        <>
+          <div
+            className={`grid gap-x-[clamp(24px,2.8vw,40px)] gap-y-10 md:grid-cols-2 lg:hidden ${visible === undefined ? 'max-md:[&>article:nth-child(n+4)]:hidden' : ''}`}
+          >
+            {articles.map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
+          </div>
+
+          <div className="hidden grid-cols-[1fr_1fr_0.925fr] items-start gap-x-[clamp(24px,2.8vw,40px)] lg:grid">
+            {desktopImageRatios.map((imageRatio, column) => (
+              <div
+                key={imageRatio}
+                className={`grid min-w-0 gap-16 ${column === 1 ? 'pt-10' : ''}`}
               >
-                <div
-                  className={`relative aspect-square overflow-hidden rounded-sm bg-ink/5 ${desktopImageRatios[index % 3]}`}
-                >
-                  <Image
-                    {...articleImage(article)}
-                    fill
-                    sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 96vw"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-                  {category && (
-                    <span className="inline-flex items-center gap-2 text-accent">
-                      <span className="size-3 bg-accent" aria-hidden="true" />
-                      {category.title}
-                    </span>
-                  )}
-                  <time dateTime={article.publishedAt}>
-                    {dateFormat.format(new Date(article.publishedAt))}
-                  </time>
-                </p>
-                <h3 className="mt-2 font-sans text-[clamp(1.25rem,2vw,1.75rem)] leading-tight font-semibold">
-                  {article.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed">{article.excerpt}</p>
-                <Link
-                  className="mt-4 inline-flex text-sm font-medium uppercase hover:underline"
-                  href={`/actualites/${article.slug}`}
-                >
-                  Lire l’article<span className="sr-only"> {article.title}</span>
-                </Link>
-              </article>
-            )
-          })}
-        </div>
+                {articles
+                  .filter((_, index) => index % desktopImageRatios.length === column)
+                  .map((article) => (
+                    <ArticleCard key={article.id} article={article} imageRatio={imageRatio} />
+                  ))}
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <p>Aucun article pour le moment.</p>
       )}
@@ -124,6 +102,50 @@ export function ArticleListing({ articles, categories, active, total, visible }:
         </div>
       )}
     </section>
+  )
+}
+
+function ArticleCard({
+  article,
+  imageRatio = 'aspect-square',
+}: {
+  article: Article
+  imageRatio?: string
+}) {
+  const category = typeof article.category === 'object' ? article.category : null
+
+  return (
+    <article className="min-w-0">
+      <div className={`relative overflow-hidden rounded-sm bg-ink/5 ${imageRatio}`}>
+        <Image
+          {...articleImage(article)}
+          fill
+          sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 96vw"
+          className="object-cover"
+        />
+      </div>
+      <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+        {category && (
+          <span className="inline-flex items-center gap-2 text-accent">
+            <span className="size-3 bg-accent" aria-hidden="true" />
+            {category.title}
+          </span>
+        )}
+        <time dateTime={article.publishedAt}>
+          {dateFormat.format(new Date(article.publishedAt))}
+        </time>
+      </p>
+      <h3 className="mt-2 font-sans text-[clamp(1.25rem,2vw,1.75rem)] leading-tight font-semibold">
+        {article.title}
+      </h3>
+      <p className="mt-4 text-base leading-relaxed">{article.excerpt}</p>
+      <Link
+        className="mt-4 inline-flex text-sm font-medium uppercase hover:underline"
+        href={`/actualites/${article.slug}`}
+      >
+        Lire l’article<span className="sr-only"> {article.title}</span>
+      </Link>
+    </article>
   )
 }
 
