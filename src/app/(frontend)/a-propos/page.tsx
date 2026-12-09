@@ -10,7 +10,7 @@ import { Contact, adaptContact } from '@/blocks/Contact'
 import { Footer, adaptFooter } from '@/blocks/Footer'
 import { FounderQuote, adaptFounderQuote } from '@/blocks/FounderQuote'
 import { MissionVision } from '@/blocks/MissionVision'
-import { Hero } from '@/blocks/Hero'
+import { Hero, type HeroProps } from '@/blocks/Hero'
 import { Stats, adaptStats } from '@/blocks/Stats'
 import { Team, adaptTeamMembers } from '@/blocks/Team'
 import { Values } from '@/blocks/Values'
@@ -38,7 +38,8 @@ export const dynamic = 'force-static'
  * webp. Unlike the other heroes it is not anchored low — the faces sit near the
  * vertical middle of the frame, and the default `center 62%` crops them.
  */
-const hero = {
+const hero: HeroProps = {
+  layout: 'about',
   badge: 'À propos',
   title: 'Du brief à la livraison, nous orchestrons chaque dimension de votre espace.',
   lede: 'Fondé en 2008 à Ariana, Groupe BigArt est le seul acteur en Tunisie à intégrer conception, fourniture de produits certifiés européens et réalisation terrain sous un même toit.',
@@ -106,21 +107,25 @@ const values = {
   titleLines: ['Ce que nous défendons', 'sur chaque projet.'],
   items: [
     {
+      icon: 'detail' as const,
       name: 'Exigence',
       description:
         'Sur la qualité des produits comme sur la précision de l’exécution. Chaque détail compte, du premier plan à la dernière finition.',
     },
     {
+      icon: 'puzzle' as const,
       name: 'Intégrité',
       description:
         'Dans la relation client et dans nos engagements. Nous disons ce que nous faisons, et nous faisons ce que nous disons.',
     },
     {
+      icon: 'bulb' as const,
       name: 'Innovation',
       description:
         'Dans le sourcing, les solutions techniques et les produits que nous proposons. Toujours à l’affût de ce qui élève le standard.',
     },
     {
+      icon: 'team' as const,
       name: 'Proximité',
       description:
         'Avec chaque client, du brief à la livraison. Un interlocuteur dédié, une équipe accessible, une relation qui dure au-delà du projet.',
@@ -131,8 +136,8 @@ const values = {
 /**
  * "L'écosystème du groupe". Fixed copy, like the sections above it.
  *
- * Instant Ideation and BigArt Events are the two the design tints — one red,
- * one orange — so they read as the poles of the group's range.
+ * The position number and the red wash on each card are the component's, not
+ * content — only the four names, taglines and descriptions live here.
  */
 const entities = {
   badge: 'L’écosystème du groupe',
@@ -140,14 +145,13 @@ const entities = {
   lede: 'Groupe BigArt s’est structuré autour de quatre entités complémentaires qui couvrent l’intégralité du cycle de l’espace professionnel.',
   items: [
     {
-      name: 'Instant Ideation',
+      name: 'BigArt',
       tagline: 'Aménagement & Réalisation',
       description:
         'Le cœur opérationnel du groupe. Six métiers intégrés, une seule équipe, de la conception à la pose sur chaque projet.',
-      tint: 'accent' as const,
     },
     {
-      name: 'Smart Adaptability',
+      name: 'BigArt Design',
       tagline: 'Bureau d’études intégré',
       description:
         'Architectes d’intérieur et graphistes qui interviennent dès le brief, produisent plans et visualisations 3D, et accompagnent chaque projet jusqu’à la livraison.',
@@ -163,7 +167,6 @@ const entities = {
       tagline: 'Expériences sur mesure',
       description:
         'De l’événement corporate à la compétition sportive, BigArt Events conçoit et orchestre des expériences qui rassemblent, engagent et marquent les esprits.',
-      tint: 'ember' as const,
     },
   ],
 }
