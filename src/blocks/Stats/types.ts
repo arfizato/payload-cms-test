@@ -11,4 +11,5 @@ export type Stat = {
 
 export type StatsProps = {
   items: Stat[]
+  layout?: 'homepage'
 }

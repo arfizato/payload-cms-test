@@ -6,6 +6,8 @@ export type ClientLogo = {
   height: number
   /** Optional — wraps the logo in a link when present. */
   href?: string
+  /** Adjustment for an upload that needs extra contrast on the dark desktop strip. */
+  darkTreatment?: 'brighten' | 'light-background'
 }
 
 export type ClientLogosProps = {
@@ -16,10 +18,10 @@ export type ClientLogosProps = {
    */
   speedSeconds?: number
   /**
-   * `light` — cream band, logos in their own colours dulled to grey. The homepage.
-   * `dark`  — ink band, every logo knocked out to white. The inner pages, where
-   *           the band runs straight on from a dark hero; the client asked to
-   *           see the logos white on dark and kept it.
+   * The mobile band is cream with grayscale logos. This sets the desktop tone.
+   * `light` — cream band with grayscale logos. The homepage.
+   * `dark` — ink band with grayscale logos. The inner pages, where the
+   *          band runs straight on from a dark hero.
    */
   tone?: 'light' | 'dark'
 }

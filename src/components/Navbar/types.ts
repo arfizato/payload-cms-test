@@ -15,5 +15,6 @@ export type NavbarProps = {
   links: NavLink[]
   /** Marks the current page's link, as the design shows on /projets. */
   activeHref?: string
+  variant?: 'article'
   cta: NavLink
 }

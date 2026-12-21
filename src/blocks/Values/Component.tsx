@@ -2,29 +2,29 @@ import React from 'react'
 
 import { SectionTag } from '@/components/SectionTag'
 
+import { ValueIcon } from './icons'
 import type { ValuesProps } from './types'
 
 /**
- * "Nos valeurs" on /a-propos: a heading over a row of numbered values, all on
- * cream.
+ * "Nos valeurs" on /a-propos: a heading over a row of values, all on cream.
  *
  * Server component.
  *
- * The values used to sit on a full-bleed ink band under a cream heading. The
- * feedback was that it read as two sections when it is one, so the band is
- * gone and the whole thing is light. The type sizes and the column rhythm are
- * unchanged; only the colours moved from cream-on-ink to navy-on-cream.
+ * Each value leads with a 20px line mark rather than a number. The design still
+ * carries "01"–"04" in the file, but they are set in cream at 50% on a cream
+ * band — invisible — so they are not rendered here.
  *
- * The rules between columns are 71px tall and centred in the 80px gutter, which
- * is why they are pseudo-elements offset into the gap rather than borders on
- * the column itself.
+ * The columns are a fixed 275px with a 76px gutter, left-aligned under the
+ * heading rather than centred as a block. The accent rules are 72px tall and
+ * sit in the middle of the gutter, which is why they are pseudo-elements
+ * offset into the gap rather than borders on the column itself.
  */
 export const Values: React.FC<ValuesProps> = ({ badge, titleLines, items }) => {
   if (items.length === 0) return null
 
   return (
     <section className="bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-navy">
-      <div className="mx-auto max-w-[1353px]">
+      <div>
         {badge && (
           <p className="mb-7">
             <SectionTag tone="light">{badge}</SectionTag>
@@ -41,21 +41,20 @@ export const Values: React.FC<ValuesProps> = ({ badge, titleLines, items }) => {
           </h2>
         )}
 
-        <ul className="mt-[clamp(36px,4.4vw,64px)] grid max-w-[1324px] list-none grid-cols-4 gap-x-20 p-0 max-nav:grid-cols-2 max-nav:gap-y-10 max-[560px]:grid-cols-1">
-          {items.map((item, index) => (
+        <ul className="mt-[clamp(36px,4.4vw,64px)] grid list-none grid-cols-4 gap-x-[76px] p-0 max-nav:grid-cols-2 max-nav:gap-x-10 max-nav:gap-y-10 max-[560px]:grid-cols-1">
+          {items.map((item) => (
             <li
-              className="relative before:absolute before:top-1/2 before:-left-10 before:h-[71px] before:w-px before:-translate-y-1/2 before:bg-navy/20 first:before:hidden max-nav:before:hidden"
+              className="relative before:absolute before:top-1/2 before:-left-[38px] before:h-[72px] before:w-px before:-translate-y-1/2 before:bg-accent first:before:hidden max-nav:before:hidden"
               key={item.name}
             >
-              <p className="text-[1.5rem] leading-none font-medium text-accent/70 tabular-nums">
-                {String(index + 1).padStart(2, '0')}
-              </p>
+              <div className="flex items-center gap-2">
+                <ValueIcon name={item.icon} />
+                <h3 className="font-serif text-2xl leading-[29.843px] font-bold tracking-[-0.72px]">
+                  {item.name}
+                </h3>
+              </div>
 
-              <h3 className="mt-[21px] font-serif text-[1.5rem] leading-none font-bold text-navy">
-                {item.name}
-              </h3>
-
-              <p className="mt-3.5 text-[0.9375rem] leading-[1.45] text-navy/75">
+              <p className="mt-2 text-base leading-[20.517px] tracking-[-0.48px]">
                 {item.description}
               </p>
             </li>

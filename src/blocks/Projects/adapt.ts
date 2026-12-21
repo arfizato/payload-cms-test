@@ -23,6 +23,7 @@ export const adaptProjects = (docs: PayloadProject[]): ProjectsProps => ({
 
     return [
       {
+        id: doc.id,
         title: doc.title,
         category: doc.category ?? undefined,
         sector: doc.sector ?? undefined,
@@ -32,7 +33,6 @@ export const adaptProjects = (docs: PayloadProject[]): ProjectsProps => ({
         tags: (doc.services ?? []).flatMap((service) =>
           typeof service === 'object' && service !== null ? [service.title] : [],
         ),
-        href: doc.slug ? `/projets/${doc.slug}` : '#',
         image: {
           src: media.url,
           alt: media.alt || doc.title,

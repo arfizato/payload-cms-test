@@ -26,7 +26,8 @@ import type { ProjectCardData } from './types'
  * Every card is still in the static HTML's data; this only limits how many are
  * mounted, so the button costs no request.
  */
-const PAGE_SIZE = 9
+const MOBILE_PAGE_SIZE = 3
+const DESKTOP_PAGE_SIZE = 9
 
 const GRID_ID = 'projets-grid'
 
@@ -34,19 +35,21 @@ export const FilterableGrid: React.FC<{ items: ProjectCardData[] }> = ({ items }
   // `null` is "Tous les projets" rather than a sentinel string, so it cannot
   // collide with a real category slug.
   const [active, setActive] = useState<string | null>(null)
-  const [shown, setShown] = useState(PAGE_SIZE)
+  const [pages, setPages] = useState(1)
 
   // Every category from the design shows, whether or not anything is tagged with
   // it yet. The row is part of the page's furniture — hiding pills would make it
   // reflow as the client tags projects, and an empty category is information too.
   const matching = active ? items.filter((item) => item.category === active) : items
-  const visible = matching.slice(0, shown)
+  const mobileCount = pages * MOBILE_PAGE_SIZE
+  const desktopCount = pages * DESKTOP_PAGE_SIZE
+  const visible = matching.slice(0, desktopCount)
 
   // A new filter starts from the first page again, or switching category would
   // inherit however far the reader had scrolled into the previous one.
   const choose = (value: string | null) => {
     setActive(value)
-    setShown(PAGE_SIZE)
+    setPages(1)
   }
 
   return (
@@ -85,18 +88,21 @@ export const FilterableGrid: React.FC<{ items: ProjectCardData[] }> = ({ items }
             id={GRID_ID}
             className="grid gap-x-[clamp(24px,3vw,44px)] gap-y-[clamp(40px,5vw,72px)] md:grid-cols-2 lg:grid-cols-3"
           >
-            {visible.map((project) => (
+            {visible.map((project, index) => (
               <ProjectCard
-                key={project.href + project.title}
+                key={project.id}
                 project={project}
                 variant="index"
+                className={index >= mobileCount ? 'max-md:hidden' : undefined}
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 31vw"
               />
             ))}
           </div>
 
-          {matching.length > shown && (
-            <LoadMoreButton controls={GRID_ID} onClick={() => setShown((n) => n + PAGE_SIZE)} />
+          {matching.length > mobileCount && (
+            <div className={matching.length <= desktopCount ? 'md:hidden' : undefined}>
+              <LoadMoreButton controls={GRID_ID} onClick={() => setPages((n) => n + 1)} />
+            </div>
           )}
         </>
       ) : (

@@ -1,4 +1,5 @@
 export type ProjectCardData = {
+  id: number
   title: string
   /** Rendered as "Secteur. Ville." in the red meta line. */
   sector?: string
@@ -12,7 +13,6 @@ export type ProjectCardData = {
   category?: string
   /** Service names, shown as tags. */
   tags: string[]
-  href: string
   image: {
     src: string
     alt: string

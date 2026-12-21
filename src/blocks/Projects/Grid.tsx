@@ -16,7 +16,7 @@ export const ProjectsGrid: React.FC<{ items: ProjectCardData[] }> = ({ items }) 
   if (items.length === 0) return null
 
   return (
-    <section className="bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink">
+    <section className="bg-cream px-gutter py-[clamp(56px,7vw,96px)] text-ink max-md:px-[15px]">
       {/* The hero already owns the h1, so the section title is an h2. Sized from
           the design frame — ~72px at 1440. */}
       <header className="mb-[clamp(32px,4vw,52px)]">
